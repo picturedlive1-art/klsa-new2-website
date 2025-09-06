@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <title>Kagawa LIPS ホーム</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>Kagawa LIPS</h1>
+    <nav>
+      <ul>
+        <li><a href="index.html">ホーム</a></li>
+        <li><a href="news.html">ニュース</a></li>
+        <li><a href="#">イベント</a></li>
+        <li><a href="#">計測</a></li>
+        <li><a href="#">JURY</a></li>
+        <li><a href="#">協会について</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="slider">
+    <h2>注目情報</h2>
+    <div class="slider-box">ここにスライダー画像などを挿入</div>
+  </section>
+
+  <section class="news-section">
+    <h2>最新ニュース</h2>
+    <ul id="latest-news">
+      <!-- JSで自動挿入 -->
+    </ul>
+    <a href="news.html" class="btn">もっと見る</a>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 Kagawa LIPS Association</p>
+  </footer>
+
+  <script src="news-data.js"></script>
+  <script>
+    // 最新3件表示
+    const latestNewsEl = document.getElementById("latest-news");
+    const latestNews = newsData.slice(0, 3);
+    latestNews.forEach(item => {
+      const li = document.createElement("li");
+      li.innerHTML = `<strong>[${item.category}]</strong> ${item.title} - ${item.date}`;
+      latestNewsEl.appendChild(li);
+    });
+  </script>
+</body>
+</html>

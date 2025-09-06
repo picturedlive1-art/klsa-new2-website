@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <title>ニュース | Kagawa LIPS</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>ニュース</h1>
+    <nav>
+      <ul>
+        <li><a href="index.html">ホーム</a></li>
+        <li><a href="news.html" class="active">ニュース</a></li>
+        <li><a href="#">イベント</a></li>
+        <li><a href="#">計測</a></li>
+        <li><a href="#">JURY</a></li>
+        <li><a href="#">協会について</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="filter-buttons">
+    <button onclick="filterNews('すべて')">すべて</button>
+    <button onclick="filterNews('レース')">レース</button>
+    <button onclick="filterNews('緊急情報')">緊急情報</button>
+    <button onclick="filterNews('JURY')">JURY</button>
+    <button onclick="filterNews('計測')">計測</button>
+    <button onclick="filterNews('その他')">その他</button>
+  </section>
+
+  <section class="news-list">
+    <ul id="news-container">
+      <!-- JSで埋め込まれる -->
+    </ul>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 Kagawa LIPS Association</p>
+  </footer>
+
+  <script src="news-data.js"></script>
+  <script>
+    const container = document.getElementById("news-container");
+
+    function renderNews(filter = "すべて") {
+      container.innerHTML = "";
+      const filtered = filter === "すべて" ? newsData : newsData.filter(n => n.category === filter);
+      filtered.forEach(item => {
+        const li = document.createElement("li");
+        li.innerHTML = `<strong>[${item.category}]</strong> ${item.title} - ${item.date}<br><p>${item.content}</p>`;
+        container.appendChild(li);
+      });
+    }
+
+    function filterNews(category) {
+      renderNews(category);
+    }
+
+    renderNews();
+  </script>
+</body>
+</html>
