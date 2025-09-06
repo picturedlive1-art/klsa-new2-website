@@ -1,0 +1,80 @@
+body {
+  font-family: sans-serif;
+  margin: 0;
+  padding: 0;
+  background: #f9f9f9;
+}
+
+header {
+  background: #004a99;
+  color: white;
+  padding: 20px;
+}
+
+header h1 {
+  margin: 0;
+}
+
+nav ul {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  gap: 20px;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+}
+
+nav a.active {
+  font-weight: bold;
+  text-decoration: underline;
+}
+
+.slider {
+  background: #e0ecff;
+  padding: 20px;
+}
+
+.slider-box {
+  background: #ccc;
+  height: 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.news-section, .news-list {
+  padding: 20px;
+  background: white;
+}
+
+.news-section ul, .news-list ul {
+  list-style: none;
+  padding: 0;
+}
+
+.news-section li, .news-list li {
+  padding: 10px 0;
+  border-bottom: 1px solid #ddd;
+}
+
+.filter-buttons {
+  padding: 10px;
+  text-align: center;
+  background: #f0f0f0;
+}
+
+.filter-buttons button {
+  margin: 5px;
+  padding: 8px 12px;
+  cursor: pointer;
+}
+
+footer {
+  background: #333;
+  color: white;
+  padding: 10px;
+  text-align: center;
+}
